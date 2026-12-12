@@ -23,16 +23,20 @@
     
   
 from krita import *  
-import os, json  
+import os, json   
 
-from PyQt6.QtCore import ( Qt, pyqtSignal, QEvent)
+try:
+    from PyQt6.QtCore import ( Qt, pyqtSignal, QEvent ) 
+    from PyQt6.QtGui import ( QStandardItemModel )
+    from PyQt6.QtWidgets import ( QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QPlainTextEdit ) 
+    
+except ImportError:
+    from PyQt5.QtCore import ( Qt, pyqtSignal, QEvent ) 
+    from PyQt5.QtGui import ( QStandardItemModel )
+    from PyQt5.QtWidgets import (QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QPlainTextEdit ) 
+     
 
-from PyQt6.QtGui import (QStandardItemModel)
 
-
-from PyQt6.QtWidgets import ( 
-        QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QPlainTextEdit
-) 
  
 class HSVOutPutDialog(QDialog):
     def __init__(self, parent, title = "" ):

@@ -24,16 +24,19 @@
   
 from krita import *  
 import os, json, zipfile 
+ 
+try:
+    from PyQt6.QtWidgets import ( 
+        QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QLineEdit, QPushButton,
+        QFileDialog, QMessageBox
+    ) 
+except ImportError:
+    from PyQt5.QtWidgets import ( 
+        QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QLineEdit, QPushButton,
+        QFileDialog, QMessageBox
+    ) 
+     
 
-#from PyQt6.QtCore import ( Qt, pyqtSignal, QEvent)
-
-#from PyQt6.QtGui import (QStandardItemModel)
-
-
-from PyQt6.QtWidgets import ( 
-    QLabel, QHBoxLayout, QDialog, QWidget, QVBoxLayout, QLineEdit, QPushButton,
-    QFileDialog, QMessageBox
-) 
  
  
 class KPL_Creator(): 

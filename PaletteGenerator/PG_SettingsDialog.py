@@ -25,18 +25,27 @@
 from krita import *  
 import os, json  
 
-from PyQt6.QtCore import ( Qt, pyqtSignal, QEvent)
-
-from PyQt6.QtGui import (QStandardItemModel)
-
-
-from PyQt6.QtWidgets import ( 
-        QWidget, QFrame, QDialog, QDoubleSpinBox,
-        QVBoxLayout, QHBoxLayout, QGridLayout, QSpacerItem, QSizePolicy,
-        QLabel, QPushButton, QToolButton, QComboBox , QCheckBox,
-        QListWidget, QLineEdit, QListWidgetItem, QMenu,
-        QMessageBox
-)
+try:
+    from PyQt6.QtCore import ( Qt, pyqtSignal, QEvent)
+    from PyQt6.QtGui import (QStandardItemModel)
+    from PyQt6.QtWidgets import ( 
+            QWidget, QFrame, QDialog, QDoubleSpinBox,
+            QVBoxLayout, QHBoxLayout, QGridLayout, QSpacerItem, QSizePolicy,
+            QLabel, QPushButton, QToolButton, QComboBox , QCheckBox,
+            QListWidget, QLineEdit, QListWidgetItem, QMenu,
+            QMessageBox
+    )
+    
+except ImportError:
+    from PyQt5.QtCore import ( Qt, pyqtSignal, QEvent)
+    from PyQt5.QtGui import (QStandardItemModel)
+    from PyQt5.QtWidgets import ( 
+            QWidget, QFrame, QDialog, QDoubleSpinBox,
+            QVBoxLayout, QHBoxLayout, QGridLayout, QSpacerItem, QSizePolicy,
+            QLabel, QPushButton, QToolButton, QComboBox , QCheckBox,
+            QListWidget, QLineEdit, QListWidgetItem, QMenu,
+            QMessageBox
+    )
 
 
 class DoubleSpinBox(QDoubleSpinBox):

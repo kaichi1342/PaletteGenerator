@@ -25,12 +25,17 @@ from krita import *
 import random, time
 from datetime import datetime
 
-from PyQt6.QtCore import ( pyqtSignal)
-
-from PyQt6.QtGui import (QPainter, QColor, QPen)
-
-from PyQt6.QtWidgets import (QWidget, QMessageBox, QLabel)
  
+try:
+    from PyQt6.QtCore import ( pyqtSignal)
+    from PyQt6.QtGui import (QPainter, QColor, QPen)
+    from PyQt6.QtWidgets import (QWidget, QMessageBox, QLabel)
+    
+except ImportError:
+    from PyQt5.QtCore import ( pyqtSignal)
+    from PyQt5.QtGui import (QPainter, QColor, QPen)
+    from PyQt5.QtWidgets import (QWidget, QMessageBox, QLabel)
+     
 
 class ColorBox(QWidget):
     clicked = pyqtSignal() 

@@ -28,16 +28,25 @@ import math, os,random, json
 from datetime import datetime
 from functools import partial
 
- 
-from PyQt6.QtCore import ( Qt, QSize,  QTimer, QPoint )
- 
 
-from PyQt6.QtWidgets import ( 
-        QVBoxLayout,  QGridLayout,  QHBoxLayout, 
-        QPushButton, QWidget, QLabel, QComboBox,
-        QToolButton, QPlainTextEdit  
-)
-
+try:
+    from PyQt6.QtCore import ( Qt, QSize,  QTimer, QPoint )
+    
+    from PyQt6.QtWidgets import ( 
+            QVBoxLayout,  QGridLayout,  QHBoxLayout, 
+            QPushButton, QWidget, QLabel, QComboBox,
+            QToolButton, QPlainTextEdit  
+    ) 
+except ImportError:
+    from PyQt5.QtCore import ( Qt, QSize,  QTimer, QPoint )
+    
+    from PyQt5.QtWidgets import ( 
+            QVBoxLayout,  QGridLayout,  QHBoxLayout, 
+            QPushButton, QWidget, QLabel, QComboBox,
+            QToolButton, QPlainTextEdit  
+    ) 
+      
+      
 from PaletteGenerator.PG_AnimeShadePicker import AnimeShadePicker
 
 from .PG_ColorManager import * 
@@ -213,6 +222,12 @@ class PaletteGenerator(DockWidget):
             self.disconnectColorGrid() 
         pass
 
+    def hasActiveCanvas(self):
+        canvas = Krita.instance().activeWindow().activeView().canvas()
+        if(canvas is None):
+            return False
+        return True 
+
     #CONNECT BUTTONS
     def connectButtons(self): 
         self.button_generate.clicked.connect(self.generatePalette)
@@ -255,6 +270,9 @@ class PaletteGenerator(DockWidget):
         
 
     def setFGColor(self, color_box):   
+        if(self.hasActiveCanvas() == False):
+            return None
+            
         if(self.last_color != None): 
             self.last_color.setBorder(0) 
             self.last_color.update()
